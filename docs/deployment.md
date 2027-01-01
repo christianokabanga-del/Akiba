@@ -124,6 +124,13 @@ with a persistent disk (Options A–C).
 - **404 at `/`** — the project's Root Directory or Output Directory was
   overridden in the dashboard; reset them to the repo root / let
   `vercel.json` win.
+- **Build fails with `No workspaces found: --workspace=server`** — the
+  project's Root Directory is set to `server/` instead of the repo root, so
+  the build runs inside `server/` where no npm workspaces exist. Set
+  **Root Directory** to the repo root (empty) in Project Settings → General.
+  If the value cannot be cleared (some API/connector paths cannot unset it),
+  delete and recreate the project with the repo root as the root directory
+  — recreating is safe when the only deployments are errored ones.
 - **`/api/...` returns 404 or HTML** — the rewrite to `api/index.js` is not
   active; check the deployment used the current `vercel.json` and view the
   function logs under *Deployments → Functions*.
