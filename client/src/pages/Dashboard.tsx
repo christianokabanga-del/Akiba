@@ -20,6 +20,21 @@ export function Dashboard({ onNavigate, onAdd, onEdit, onDelete, onUnmatch, acco
   const [data, setData] = useState<DashboardSummary | null>(null);
   const [history, setHistory] = useState<Array<{ date: string; balanceCents: number }>>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingDemo, setLoadingDemo] = useState(false);
+  const [demoError, setDemoError] = useState('');
+
+  async function loadDemo() {
+    setLoadingDemo(true);
+    setDemoError('');
+    try {
+      await api('/data/seed-demo', { method: 'POST', body: {} });
+      window.dispatchEvent(new CustomEvent('akiba:refresh'));
+    } catch (err) {
+      setDemoError((err as Error).message);
+    } finally {
+      setLoadingDemo(false);
+    }
+  }
 
   useEffect(() => {
     let alive = true;
@@ -62,6 +77,23 @@ export function Dashboard({ onNavigate, onAdd, onEdit, onDelete, onUnmatch, acco
               <Icon name="arrow-up-right" size={16} />
             </button>
           ))}
+        </div>
+      )}
+
+      {data.accounts.length === 0 && (
+        <div className="card onboarding-card">
+          <p className="eyebrow">Welcome to Akiba</p>
+          <h2>Let's set up your money</h2>
+          <div className="onboarding-steps">
+            <div className="onboarding-step"><span className="step-num">1</span><span>Add your first account — M-Pesa, a cash wallet, or a bank account.</span></div>
+            <div className="onboarding-step"><span className="step-num">2</span><span>Record income, expenses, and transfers as money moves.</span></div>
+            <div className="onboarding-step"><span className="step-num">3</span><span>Set category budgets and reconcile withdrawals from the menu.</span></div>
+          </div>
+          <div className="onboarding-actions">
+            <button className="btn btn-primary" onClick={() => onNavigate('accounts')}><Icon name="plus" size={16} /> Add an account</button>
+            <button className="btn btn-ghost" disabled={loadingDemo} onClick={loadDemo}><Icon name="sparkles" size={16} /> {loadingDemo ? 'Loading…' : 'Load demo data'}</button>
+          </div>
+          {demoError && <div className="form-error" style={{ marginTop: 14 }}><Icon name="alert" size={16} /> {demoError}</div>}
         </div>
       )}
 

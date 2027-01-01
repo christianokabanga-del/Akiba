@@ -69,7 +69,7 @@ npm run build
 npm start          # serves API + web app on http://localhost:4000
 ```
 
-On first run Akiba creates `./data/akiba.sqlite` and seeds realistic demo data (3 accounts, 4 months of history, budgets, and withdrawals waiting to be reconciled) so you can explore every feature immediately. Set `AKIBA_SEED_DEMO=false` to start empty.
+On first run in development, Akiba creates `./data/akiba.sqlite` and seeds realistic demo data (3 accounts, 4 months of history, budgets, and withdrawals waiting to be reconciled) so you can explore every feature immediately. In production (`NODE_ENV=production`) the app starts **empty** for your real accounts — set `AKIBA_SEED_DEMO=true` to force demo data, or use **Settings → Load demo data** later. Deploy anywhere persistent with the included `Dockerfile` + `docker-compose.yml` (any VPS) or `render.yaml` (Render Blueprint) — see [docs/deployment.md](docs/deployment.md).
 
 ### Development mode
 
@@ -101,7 +101,7 @@ Copy `.env.example` to `.env` (or export variables) to configure:
 | `PORT` | `4000` | Server port |
 | `HOST` | `0.0.0.0` | Bind address |
 | `AKIBA_DB_PATH` | `./data/akiba.sqlite` | SQLite database file |
-| `AKIBA_SEED_DEMO` | `true` | Seed demo data when the DB is empty |
+| `AKIBA_SEED_DEMO` | *(auto)* | Seed demo data when the DB is empty: on in local dev, off when `NODE_ENV=production`; set `true`/`false` to force |
 | `AKIBA_PASSCODE` | *(unset)* | If set, the UI/API require this passcode |
 | `AKIBA_CORS_ORIGINS` | `http://localhost:5173` | CORS allowlist for split dev mode |
 | `AKIBA_LLM_API_KEY` | *(unset)* | Enables optional LLM insight enrichment |

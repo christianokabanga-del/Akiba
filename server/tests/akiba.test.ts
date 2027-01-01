@@ -1,7 +1,7 @@
 import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createDatabase, type Db } from '../src/db/connection.js';
-import { createAccount, getAccount } from '../src/domain/accounts.js';
+import { createAccount, getAccount, listAccounts } from '../src/domain/accounts.js';
 import { ensureDefaultCategories } from '../src/domain/categories.js';
 import { createEntry, deleteEntry, getEntry, listEntries } from '../src/domain/ledger.js';
 import { createBudget, getBudgetAlerts, getBudgetProgress } from '../src/domain/budgets.js';
@@ -11,6 +11,7 @@ import { robustZScore } from '../src/ai/statistics.js';
 import { generateInsights, buildAdvisorContext } from '../src/ai/advisor.js';
 import { toCents, formatMoney } from '../src/domain/money.js';
 import { createApp } from '../src/app.js';
+import { seedIfEmpty } from '../src/db/seed.js';
 import { parseCsv } from '../src/http/helpers.js';
 
 function freshDb(): Db {
@@ -214,6 +215,56 @@ describe('HTTP API', () => {
 
     const insights = await fetch(`${base}/api/insights`).then((r) => r.json());
     assert.ok(Array.isArray(insights.insights));
+
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  });
+});
+
+describe('production seeding behaviour', () => {
+  it('does not auto-seed in production, but seeds when explicitly enabled', () => {
+    const db = freshDb();
+    const prevSeed = process.env.AKIBA_SEED_DEMO;
+    const prevNodeEnv = process.env.NODE_ENV;
+    try {
+      process.env.NODE_ENV = 'production';
+      delete process.env.AKIBA_SEED_DEMO;
+      seedIfEmpty(db);
+      assert.equal(listAccounts(db).length, 0);
+
+      process.env.AKIBA_SEED_DEMO = 'true';
+      seedIfEmpty(db);
+      assert.equal(listAccounts(db).length, 3);
+    } finally {
+      if (prevSeed === undefined) delete process.env.AKIBA_SEED_DEMO;
+      else process.env.AKIBA_SEED_DEMO = prevSeed;
+      if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = prevNodeEnv;
+    }
+  });
+});
+
+describe('demo seed endpoint', () => {
+  it('loads demo data once into an empty database, then refuses', async () => {
+    const db = freshDb();
+    const app = createApp(db);
+    const server = app.listen(0);
+    const address = server.address();
+    assert.ok(address && typeof address !== 'string');
+    const base = `http://127.0.0.1:${address.port}`;
+
+    const first = await fetch(`${base}/api/data/seed-demo`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+    });
+    assert.equal(first.status, 201);
+
+    const accounts = await fetch(`${base}/api/accounts`).then((r) => r.json());
+    assert.equal(accounts.accounts.length, 3);
+    assert.ok(accounts.accounts.every((a: any) => a.balanceCents > 0));
+
+    const second = await fetch(`${base}/api/data/seed-demo`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+    });
+    assert.equal(second.status, 409);
 
     await new Promise<void>((resolve) => server.close(() => resolve()));
   });

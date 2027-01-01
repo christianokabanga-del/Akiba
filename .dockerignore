@@ -1,0 +1,16 @@
+node_modules
+client/node_modules
+server/node_modules
+dist
+client/dist
+server/dist
+data
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.git
+.vercel
+.env
+.env.local
+coverage
+*.log

@@ -1,0 +1,23 @@
+# Akiba — one-command production deploy with persistent data:
+#   docker compose up -d --build
+# Then open http://localhost:4000 (set AKIBA_PASSCODE below to lock the app).
+services:
+  akiba:
+    build: .
+    container_name: akiba
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      # Start empty with your real accounts. Set to "true" for demo data.
+      AKIBA_SEED_DEMO: "false"
+      # Optional: set a passcode in a .env file next to this compose file,
+      # e.g. AKIBA_PASSCODE=your-secret
+      AKIBA_PASSCODE: "${AKIBA_PASSCODE:-}"
+      AKIBA_DB_PATH: /app/data/akiba.sqlite
+    volumes:
+      - akiba-data:/app/data
+
+volumes:
+  akiba-data:
