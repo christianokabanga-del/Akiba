@@ -20,8 +20,10 @@ npm start
 
 The server listens on `PORT` (default **4000**) and serves the UI at
 `http://localhost:4000`. The database is created automatically at
-`./data/akiba.sqlite` and seeded with demo data on first run
-(`AKIBA_SEED_DEMO=false` to start empty).
+`./data/akiba.sqlite`. Locally (non-production) an empty database is seeded
+with demo data on first run; with `NODE_ENV=production` it starts empty for
+your real accounts (`AKIBA_SEED_DEMO=true` forces demo data, `false` forces
+empty — or use the in-app **Settings → Load demo data** button).
 
 To keep it running in the background on Linux/macOS:
 
@@ -55,29 +57,43 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now akiba
 ```
 
-## Option C — Docker
+## Option C — Docker (works on any VPS)
 
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-COPY package*.json ./
-COPY server/package.json server/
-COPY client/package.json client/
-RUN npm install --no-audit --no-fund
-COPY . .
-RUN npm run build
-VOLUME ["/app/data"]
-EXPOSE 4000
-CMD ["npm", "start"]
+The repo ships a production `Dockerfile` (multi-stage: builds server + client,
+then a slim runtime image) and a `docker-compose.yml` with a persistent
+volume for the SQLite database:
+
+```bash
+docker compose up -d --build
+# → http://localhost:4000
 ```
+
+Compose starts the app empty (`AKIBA_SEED_DEMO=false`) so you add your real
+accounts; the in-app **Settings → Load demo data** button fills an empty
+database with sample data if you just want to explore. Set `AKIBA_PASSCODE`
+in a `.env` file beside `docker-compose.yml` to lock the app. Backups are the
+`akiba-data` volume (`docker volume ls`) or Settings → Export JSON backup.
+
+Plain Docker without Compose:
 
 ```bash
 docker build -t akiba .
 docker run -d --name akiba -p 4000:4000 \
   -v akiba-data:/app/data \
+  -e NODE_ENV=production \
   -e AKIBA_PASSCODE=change-me \
   akiba
 ```
+
+## Option E — Render / Railway (managed, persistent disk)
+
+For a hands-off host with a persistent disk, use the included **`render.yaml`**
+Blueprint: in Render choose **New → Blueprint**, connect this repo, and Render
+creates the web service + disk from the file. Key settings are already in the
+Blueprint (`AKIBA_DB_PATH=/var/data/akiba.sqlite`, `AKIBA_SEED_DEMO=false`);
+set `AKIBA_PASSCODE` in the dashboard. Railway works the same way — deploy
+from the repo, attach a volume mounted at `/var/data`, and set the same
+environment variables.
 
 ## Option D — Vercel
 
@@ -113,11 +129,11 @@ The repo ships a ready-made Vercel configuration:
 
 Vercel functions have a read-only filesystem except `/tmp`, so the handler
 defaults `AKIBA_DB_PATH` to `/tmp/akiba.sqlite`. The database survives warm
-invocations but resets on cold starts, and an empty database is re-seeded
-with demo data unless `AKIBA_SEED_DEMO=false`. That is fine for demos and
-evaluation; for durable real-world data, point `AKIBA_DB_PATH` at a hosted
-SQLite-compatible database (e.g. Turso/libSQL) or run the server on a host
-with a persistent disk (Options A–C).
+invocations but resets on cold starts. Production never auto-seeds demo data
+(`NODE_ENV=production`); use **Settings → Load demo data** in the app to fill
+an empty database with samples for evaluation. For durable real-world data,
+run on a host with a persistent disk (Options A–C/E) — the app is fully
+functional there with your own accounts and transactions.
 
 ### Troubleshooting
 

@@ -134,3 +134,4 @@ Insight object: `{ key, type: "pattern"|"anomaly"|"saving"|"budget"|"reconciliat
 | GET | `/api/data/export` | Full JSON backup of all tables |
 | POST | `/api/data/import` | Restore a backup (upsert by ID) |
 | POST | `/api/data/reset` | `{ confirmation: "RESET AKIBA" }` — wipe all data (destructive) |
+| POST | `/api/data/seed-demo` | Load the demo dataset into an empty database (201 `{ seeded: true }`; 409 if transactions already exist) |

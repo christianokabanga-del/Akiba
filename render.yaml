@@ -1,0 +1,29 @@
+# Akiba on Render (Blueprint) — https://render.com/docs/blueprint-spec
+# In the Render dashboard: New → Blueprint → connect this repo. Render reads
+# this file, creates the web service + persistent disk, and deploys.
+# The disk keeps the SQLite database across deploys/restarts.
+services:
+  - type: web
+    name: akiba
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    disk:
+      name: akiba-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: AKIBA_DB_PATH
+        value: /var/data/akiba.sqlite
+      # Start empty with your real accounts (demo data can be loaded from
+      # the in-app Settings page). Set to "true" for sample data on first run.
+      - key: AKIBA_SEED_DEMO
+        value: "false"
+      # Optional: set this in the Render dashboard to lock the app.
+      - key: AKIBA_PASSCODE
+        sync: false

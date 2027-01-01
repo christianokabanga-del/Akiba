@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { getDb, nowIso, plainAll } from '../../db/connection.js';
+import { getDb, nowIso, plain, plainAll } from '../../db/connection.js';
+import { seedDemoData } from '../../db/seed.js';
 import { ensureDefaultCategories } from '../../domain/categories.js';
 import { httpError } from '../helpers.js';
 
@@ -53,6 +54,18 @@ dataRouter.post('/import', (req, res) => {
     throw httpError(400, `Import failed: ${(err as Error).message}`);
   }
   res.json({ imported: true });
+});
+
+// Load the demo dataset into an empty database (first-run onboarding / trying
+// the app out). Refuses to run once real transactions exist.
+dataRouter.post('/seed-demo', (_req, res) => {
+  const db = getDb();
+  const row = plain<{ cnt: number }>(db.prepare('SELECT COUNT(*) AS cnt FROM transactions').get());
+  if (row && row.cnt > 0) {
+    throw httpError(409, 'Database already has transactions — demo data was not loaded');
+  }
+  seedDemoData(db);
+  res.status(201).json({ seeded: true });
 });
 
 dataRouter.post('/reset', (req, res) => {

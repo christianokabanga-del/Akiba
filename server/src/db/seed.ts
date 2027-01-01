@@ -208,7 +208,13 @@ export function seedDemoData(db: Db): void {
 }
 
 export function seedIfEmpty(db: Db): void {
-  if (process.env.AKIBA_SEED_DEMO === 'false') return;
+  // Auto-seed demo data only outside production, unless explicitly enabled.
+  // A real production install (NODE_ENV=production) must start empty — fake
+  // demo transactions must never appear in a user's actual ledger. Demo data
+  // can still be loaded on demand via POST /api/data/seed-demo.
+  const flag = process.env.AKIBA_SEED_DEMO;
+  const enabled = flag === 'true' || (flag === undefined && process.env.NODE_ENV !== 'production');
+  if (!enabled) return;
   const row = plain<{ cnt: number }>(db.prepare('SELECT COUNT(*) AS cnt FROM transactions').get());
   if (!row || row.cnt === 0) seedDemoData(db);
 }
