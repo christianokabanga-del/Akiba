@@ -79,6 +79,58 @@ docker run -d --name akiba -p 4000:4000 \
   akiba
 ```
 
+## Option D — Vercel
+
+The repo ships a ready-made Vercel configuration:
+
+- **`vercel.json`** — builds the server (`server/dist`) and the client
+  (`client/dist`), serves the SPA statically, rewrites `/api/*` to the
+  serverless function, and falls back to `index.html` for client routes.
+- **`api/index.js`** — serverless entry point that runs the same Express app
+  as local development (no `listen()`; Vercel invokes it per request).
+- **`.nvmrc` + `engines`** — pin Node 22, required for the built-in
+  `node:sqlite` module.
+
+### Steps
+
+1. In the Vercel dashboard choose **Add New… → Project** and import this
+   repository.
+2. Leave **Root Directory** as the repo root (`./`). The `vercel.json`
+   settings override the presets — build command, install command, and
+   output directory (`client/dist`) are all defined there.
+3. Deploy. Push to the production branch (`main`) for production
+   deployments; other branches get preview deployments.
+
+### How routing works on Vercel
+
+| Request | Handled by |
+| --- | --- |
+| `/` and static assets | `client/dist` (static) |
+| `/api/*` | `api/index.js` serverless function → Express app |
+| Any other path | Rewritten to `index.html` (SPA fallback) |
+
+### Data persistence caveat
+
+Vercel functions have a read-only filesystem except `/tmp`, so the handler
+defaults `AKIBA_DB_PATH` to `/tmp/akiba.sqlite`. The database survives warm
+invocations but resets on cold starts, and an empty database is re-seeded
+with demo data unless `AKIBA_SEED_DEMO=false`. That is fine for demos and
+evaluation; for durable real-world data, point `AKIBA_DB_PATH` at a hosted
+SQLite-compatible database (e.g. Turso/libSQL) or run the server on a host
+with a persistent disk (Options A–C).
+
+### Troubleshooting
+
+- **404 at `/`** — the project's Root Directory or Output Directory was
+  overridden in the dashboard; reset them to the repo root / let
+  `vercel.json` win.
+- **`/api/...` returns 404 or HTML** — the rewrite to `api/index.js` is not
+  active; check the deployment used the current `vercel.json` and view the
+  function logs under *Deployments → Functions*.
+- **`ERR_UNKNOWN_BUILTIN_MODULE: node:sqlite`** — the project is running an
+  older Node version; set Node 22 in Project Settings → General → Node.js
+  Version (the repo's `.nvmrc`/`engines` should already select it).
+
 ## Environment variables
 
 See `.env.example` for the full list. The important ones:
