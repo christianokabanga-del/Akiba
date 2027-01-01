@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="Illustration of the Akiba dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#0e1a2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16b981"/>
+      <stop offset="100%" stop-color="#0e9f6e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="520" rx="24" fill="url(#bg)"/>
+  <!-- sidebar -->
+  <rect x="28" y="28" width="170" height="464" rx="16" fill="#111a2e"/>
+  <rect x="48" y="52" width="34" height="34" rx="10" fill="url(#accent)"/>
+  <text x="94" y="76" fill="#e8edf7" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">Akiba</text>
+  <g fill="#9aa8c4" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+    <rect x="48" y="116" width="130" height="30" rx="8" fill="#1b2742"/>
+    <text x="62" y="136" fill="#34d9a3" font-weight="600">Dashboard</text>
+    <text x="62" y="182">Transactions</text>
+    <text x="62" y="218">Accounts</text>
+    <text x="62" y="254">Budgets</text>
+    <text x="62" y="290">Reconcile</text>
+    <text x="62" y="326">AI Insights</text>
+    <text x="62" y="362">Settings</text>
+  </g>
+  <!-- hero balance card -->
+  <rect x="224" y="28" width="440" height="196" rx="16" fill="#141f36"/>
+  <text x="252" y="66" fill="#9aa8c4" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="2">TOTAL BALANCE</text>
+  <text x="252" y="108" fill="#e8edf7" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="800">KES 480,262.00</text>
+  <rect x="252" y="124" width="150" height="24" rx="12" fill="#0f2e24"/>
+  <text x="266" y="141" fill="#34d9a3" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">+KES 96k this month</text>
+  <polyline points="252,200 320,186 390,192 460,168 530,172 592,150 640,158" fill="none" stroke="#22c58b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- stat cards -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="680" y="28" width="252" height="58" rx="14" fill="#141f36"/>
+    <text x="704" y="52" fill="#9aa8c4" font-size="11" letter-spacing="1.5">INCOME THIS MONTH</text>
+    <text x="704" y="76" fill="#e8edf7" font-size="19" font-weight="700">KES 145,000.00</text>
+    <rect x="680" y="98" width="252" height="58" rx="14" fill="#141f36"/>
+    <text x="704" y="122" fill="#9aa8c4" font-size="11" letter-spacing="1.5">SPENT THIS MONTH</text>
+    <text x="704" y="146" fill="#e8edf7" font-size="19" font-weight="700">KES 15,516.00</text>
+    <rect x="680" y="168" width="252" height="58" rx="14" fill="#141f36"/>
+    <text x="704" y="192" fill="#9aa8c4" font-size="11" letter-spacing="1.5">NET SAVED</text>
+    <text x="704" y="216" fill="#34d9a3" font-size="19" font-weight="700">KES 129,484.00</text>
+  </g>
+  <!-- accounts strip -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="224" y="240" width="228" height="86" rx="14" fill="#141f36"/>
+    <rect x="244" y="260" width="36" height="36" rx="10" fill="#1db954"/>
+    <text x="294" y="276" fill="#9aa8c4" font-size="11" letter-spacing="1">M-PESA PERSONAL</text>
+    <text x="294" y="298" fill="#e8edf7" font-size="17" font-weight="700">KES 84,210</text>
+    <rect x="466" y="240" width="228" height="86" rx="14" fill="#141f36"/>
+    <rect x="486" y="260" width="36" height="36" rx="10" fill="#3b82f6"/>
+    <text x="536" y="276" fill="#9aa8c4" font-size="11" letter-spacing="1">KCB BANK</text>
+    <text x="536" y="298" fill="#e8edf7" font-size="17" font-weight="700">KES 352,642</text>
+    <rect x="708" y="240" width="224" height="86" rx="14" fill="#141f36"/>
+    <rect x="728" y="260" width="36" height="36" rx="10" fill="#f59e0b"/>
+    <text x="778" y="276" fill="#9aa8c4" font-size="11" letter-spacing="1">CASH WALLET</text>
+    <text x="778" y="298" fill="#e8edf7" font-size="17" font-weight="700">KES 43,410</text>
+  </g>
+  <!-- trend + budgets -->
+  <rect x="224" y="342" width="440" height="150" rx="16" fill="#141f36"/>
+  <text x="252" y="374" fill="#e8edf7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Spending trends</text>
+  <g>
+    <rect x="268" y="420" width="26" height="46" rx="5" fill="#22c58b"/>
+    <rect x="300" y="436" width="26" height="30" rx="5" fill="#f26d6d"/>
+    <rect x="356" y="412" width="26" height="54" rx="5" fill="#22c58b"/>
+    <rect x="388" y="430" width="26" height="36" rx="5" fill="#f26d6d"/>
+    <rect x="444" y="404" width="26" height="62" rx="5" fill="#22c58b"/>
+    <rect x="476" y="440" width="26" height="26" rx="5" fill="#f26d6d"/>
+    <rect x="532" y="398" width="26" height="68" rx="5" fill="#22c58b"/>
+    <rect x="564" y="434" width="26" height="32" rx="5" fill="#f26d6d"/>
+  </g>
+  <rect x="680" y="342" width="252" height="150" rx="16" fill="#141f36"/>
+  <text x="704" y="374" fill="#e8edf7" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Budget progress</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9aa8c4">
+    <text x="704" y="402">Food &amp; Dining</text>
+    <rect x="704" y="410" width="204" height="9" rx="4.5" fill="#1b2742"/>
+    <rect x="704" y="410" width="90" height="9" rx="4.5" fill="#22c58b"/>
+    <text x="704" y="440">Shopping</text>
+    <rect x="704" y="448" width="204" height="9" rx="4.5" fill="#1b2742"/>
+    <rect x="704" y="448" width="191" height="9" rx="4.5" fill="#f5a84c"/>
+  </g>
+</svg>
