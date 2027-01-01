@@ -39,7 +39,7 @@ export function seedDemoData(db: Db): void {
 
   const mpesa = createAccount(db, {
     name: 'M-Pesa Personal', type: 'mpesa', institution: 'Safaricom',
-    accountRef: '+254 712 345 678', openingBalanceCents: kes(14500),
+    accountRef: '+254 712 345 678', openingBalanceCents: kes(80000),
   });
   const bank = createAccount(db, {
     name: 'KCB Bank', type: 'bank', institution: 'KCB Bank Kenya',
@@ -47,7 +47,7 @@ export function seedDemoData(db: Db): void {
   });
   const cash = createAccount(db, {
     name: 'Cash Wallet', type: 'cash', institution: 'On hand',
-    openingBalanceCents: kes(1800),
+    openingBalanceCents: kes(10000),
   });
 
   // Budgets
